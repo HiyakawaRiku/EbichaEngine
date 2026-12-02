@@ -62,6 +62,16 @@ bool Level::Reload()
 	return Load(path);
 }
 
+LevelObject* Level::FindObject(const std::string& name) const
+{
+	for (const auto& object : objects_) {
+		if (object->GetName() == name) {
+			return object.get();
+		}
+	}
+	return nullptr;
+}
+
 void Level::Update()
 {
 	for (auto& object : objects_) {

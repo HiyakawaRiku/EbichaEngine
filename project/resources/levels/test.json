@@ -21,28 +21,6 @@
           1.0
         ]
       }
-    },
-    {
-      "type": "MESH",
-      "name": "Axis",
-      "file_name": "axis.obj",
-      "transform": {
-        "translation": [
-          3.0,
-          0.0,
-          2.0
-        ],
-        "rotation": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "scaling": [
-          2.0,
-          2.0,
-          2.0
-        ]
-      }
     }
   ]
 }

@@ -27,6 +27,10 @@ public:
 	// オブジェクトをすべて消す（エディタの登録も外す）
 	void Clear();
 
+	// 名前でオブジェクトを探す。見つからなければ nullptr を返す
+	// ※ Reload すると作り直されるので、返ってきたポインタを持ち続けないこと
+	LevelObject* FindObject(const std::string& name) const;
+
 	const std::string& GetFilePath() const { return filePath_; }
 	size_t GetObjectCount() const { return objects_.size(); }
 

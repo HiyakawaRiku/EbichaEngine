@@ -85,6 +85,17 @@ inline Vector3& operator*=(Vector3& v, float s) {
 	return v;
 }
 
+// 線形補間：t = 0 のとき a、t = 1 のとき b、t = 0.5 なら真ん中
+// （弾の移動と予測線の点の位置で、同じ計算を使う）
+// ヘッダーに中身を書くので inline を付ける（include したファイルごとに同じ関数ができても、1つとして扱われる）
+inline Vector3 Lerp(const Vector3& a, const Vector3& b, float t) {
+	return Vector3{
+		a.x + (b.x - a.x) * t,
+		a.y + (b.y - a.y) * t,
+		a.z + (b.z - a.z) * t
+	};
+}
+
 inline Matrix4x4 MakeIdentity4x4() {
 	Matrix4x4 identity{};
 

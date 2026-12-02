@@ -10,9 +10,6 @@
 
 namespace {
 
-	// EMPTY の目印に使うモデル
-	const char* kEmptyMarkerModel = "axis.obj";
-
 	// ===== 座標の変換 =====
 	// Blender：Z が上・右手系 ／ エンジン（DirectX）：Y が上・左手系
 	// Y と Z を入れ替え、回転は向きを反転する。
@@ -48,17 +45,18 @@ void LevelObject::Initialize(const LevelObjectData& data)
 	object3d_ = std::make_unique<Object3d>();
 	object3d_->Initialize(Object3dCommon::GetInstance());
 
-	// 表示するモデルを決める（MESH でファイルがなければ、EMPTY と同じ目印を出す）
-	std::string modelFile = kEmptyMarkerModel;
+	// MESH でモデルのファイルがあるときだけ、モデルを読み込んで表示する
+	// EMPTY（空のオブジェクト）とファイルが見つからない MESH は、位置だけを持ち、何も描かない
+	hasModel_ = false;
 	if (type_ == "MESH") {
 		if (ModelFileExists(fileName_)) {
-			modelFile = fileName_;
+			ModelManager::GetInstance()->LoadModel(fileName_);
+			object3d_->SetModel(fileName_);
+			hasModel_ = true;
 		} else {
 			Logger::Log("LevelObject : model not found : resources/" + fileName_ + " (" + name_ + ")\n");
 		}
 	}
-	ModelManager::GetInstance()->LoadModel(modelFile);
-	object3d_->SetModel(modelFile);
 
 	// Blender の座標 → エンジンの座標
 	Transform t = BlenderToEngine(data);
@@ -86,11 +84,8 @@ void LevelObject::Update()
 
 void LevelObject::Draw()
 {
-	if (type_ == "EMPTY") {
-		// 空のオブジェクトは、エディタで表示しているときだけ目印を描く
-#ifdef USE_IMGUI
-		object3d_->Draw();
-#endif
+	// モデルを持たないもの（空のオブジェクトなど）は描かない
+	if (!hasModel_) {
 		return;
 	}
 	object3d_->Draw();

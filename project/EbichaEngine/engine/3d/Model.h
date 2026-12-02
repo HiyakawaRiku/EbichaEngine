@@ -35,6 +35,13 @@ public:
 	void Initialize(ModelCommon*modelCommon, const std::string& directorpath, const std::string& filename);
 	void Draw();
 
+	// ライティングを使うか（天球のように、ライトの影響を受けたくないものは false にする）
+	// ※ マテリアルはモデルごとに1つなので、同じモデルを使うオブジェクト全部に効く
+	void SetEnableLighting(bool enable) { materialData->enableLighting = enable ? 1 : 0; }
+
+	// テクスチャの貼り方（UV）の変換。地面でテクスチャを繰り返し貼るときなどに使う
+	void SetUVTransform(const Matrix4x4& uvTransform) { materialData->uvTransform = uvTransform; }
+
 
 	static MaterialData LoadMaterialTemplateFile(const std::string& directoryPath, const std::string& filename);
 	static ModelData LoadObjFile(const std::string& directoryPath, const std::string& filename);

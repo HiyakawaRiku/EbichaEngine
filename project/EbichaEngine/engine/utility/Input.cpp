@@ -1,8 +1,24 @@
 #include "Input.h"
 #include <cassert>
+#include <cstdlib>
 
 #pragma comment(lib, "dinput8.lib")
 #pragma comment(lib, "dxguid.lib")
+#pragma comment(lib, "xinput.lib")
+
+namespace {
+	// スティックの値（-32768 〜 32767）を、-1.0 〜 1.0 にする
+	// デッドゾーンより小さい傾きは 0 にする（触れていないのに、少しだけ動いてしまうのを防ぐ）
+	float NormalizeStick(SHORT value, SHORT deadZone) {
+		if (std::abs(value) < deadZone) {
+			return 0.0f;
+		}
+		float result = static_cast<float>(value) / 32767.0f;
+		if (result > 1.0f) { result = 1.0f; }
+		if (result < -1.0f) { result = -1.0f; }
+		return result;
+	}
+}
 
 using namespace Microsoft::WRL;
 
@@ -43,6 +59,34 @@ void Input::Update()
 	//全キーの入力状態を取得する
 	keyboard->GetDeviceState(sizeof(key), key);
 
+	// Xbox コントローラー（1台目）の状態を取得する
+	prePadState_ = padState_;
+	padConnected_ = (XInputGetState(0, &padState_) == ERROR_SUCCESS);
+	if (!padConnected_) {
+		padState_ = {};   // つながっていないときは、何も押していない状態にする
+	}
+}
+
+bool Input::PushPadButton(WORD button) const
+{
+	return (padState_.Gamepad.wButtons & button) != 0;
+}
+
+bool Input::TriggerPadButton(WORD button) const
+{
+	bool now = (padState_.Gamepad.wButtons & button) != 0;
+	bool before = (prePadState_.Gamepad.wButtons & button) != 0;
+	return now && !before;
+}
+
+float Input::GetLeftStickX() const
+{
+	return NormalizeStick(padState_.Gamepad.sThumbLX, XINPUT_GAMEPAD_LEFT_THUMB_DEADZONE);
+}
+
+float Input::GetLeftStickY() const
+{
+	return NormalizeStick(padState_.Gamepad.sThumbLY, XINPUT_GAMEPAD_LEFT_THUMB_DEADZONE);
 }
 
 bool Input::PushKey(BYTE keyNumber)
