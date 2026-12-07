@@ -7,6 +7,8 @@
 #include "SpriteCommon.h"
 #include "Sprite.h"
 #include "TextureManager.h"
+#include "Skydome.h"
+#include "Camera.h"
 
 class TitleScene : public BaseScene {
 public:
@@ -21,4 +23,7 @@ public:
 private:
     uint32_t textureIndex_ = 0;
     std::unique_ptr<Sprite> titleSprite_;
+
+    // 天球を映すためのカメラ
+    std::unique_ptr<Camera> camera_;
 };
