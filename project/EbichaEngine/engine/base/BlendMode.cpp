@@ -7,8 +7,13 @@ D3D12_BLEND_DESC CreateBlendDesc(BlendMode mode) {
 	if (mode == BlendMode::kNone) { return desc; } // BlendEnable = FALSE
 
 	rt.BlendEnable = TRUE;
+	// アルファ（不透明度）の書き込み方：新しいα + 今のα ×（1 − 新しいα）
+	//   ゲーム画面は RenderTexture に描いて、エディタの ImGui::Image で表示している。
+	//   ImGui はこのアルファで透かして表示するので、描いたもののαをそのまま書く（DestBlendAlpha = ZERO）と、
+	//   画像の透明な部分の α が 0 になり、裏の ImGui の暗い背景が透けて黒く見えてしまう。
+	//   この式なら、下が不透明（α=1）のときは 1 のまま残る
 	rt.SrcBlendAlpha = D3D12_BLEND_ONE;
-	rt.DestBlendAlpha = D3D12_BLEND_ZERO;
+	rt.DestBlendAlpha = D3D12_BLEND_INV_SRC_ALPHA;
 	rt.BlendOpAlpha = D3D12_BLEND_OP_ADD;
 
 	switch (mode) {

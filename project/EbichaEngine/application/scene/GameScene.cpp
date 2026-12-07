@@ -12,7 +12,9 @@ void GameScene::Initialize() {
 
     // メインのカメラ：地面の真ん中あたりを、斜め上から見下ろす位置に固定する
     camera_ = std::make_unique<Camera>();
-    camera_->SetTranslate(player_->GetPosition() + kCameraOffset);   // 上に 50、手前に 60
+    // ※ ここではまだプレイヤーがいない（player_ は nullptr）ので、仮に原点から見た位置に置く
+    //   プレイヤーを作ったあとで、プレイヤーの位置に合わせて置き直す
+    camera_->SetTranslate(kCameraOffset);   // 上に 50、手前に 60
     camera_->SetRotate({ 0.7f, 0.0f, 0.0f });          // 下向きに 0.7 ラジアン（約 40°）
     camera_->SetFarClip(200.0f);                       // 遠くの地面まで映るように、描画する距離を広げる
     camera_->Update();
@@ -39,14 +41,22 @@ void GameScene::Initialize() {
     player_ = AddObject<Player>("Player", spawnPosition);
     player_->SetStageBounds(kStageMinX, kStageMaxX, kStageMinZ, kStageMaxZ);   // 画面の外に出ないようにする
 
+    // プレイヤーができたので、カメラをプレイヤーの位置に合わせて置き直す
+    // （最初のフレームでカメラがプレイヤーへ向かってすべって来ないように、最初から正しい位置にしておく）
+    camera_->SetTranslate(player_->GetPosition() + kCameraOffset);
+    camera_->Update();
+
     // 敵をランダムな位置に出す（プレイヤーの位置を使うので、プレイヤーを作ったあとで呼ぶ）
     SpawnEnemies();
 
     // 一番近い敵への予測線（中で Object3d を作るので、カメラをセットしたあとで作る）
     predictionLine_ = AddObject<PredictionLine>("PredictionLine");
 
-    // 画面右下のゲージ
+    // 画面左下の円のゲージ（弾が敵に当たるたびにたまる）
     gauge_ = AddObject<Gauge>("Gauge");
+
+    // 画面中央下の円と、縮んでいくリング（Update・Draw・削除はシーンがまとめてやる）
+    AddObject<Predictioncircle>("Predictioncircle");
 }
 
 void GameScene::SpawnEnemies() {
@@ -173,6 +183,14 @@ void GameScene::Update(Input* input) {
     // （当たったものには Destroy の印が付くだけ。本体が消えるのは、次のフレームの UpdateObjects）
     CheckCollisions();
 
+    // 弾が当たった敵の数だけ、ゲージをためる
+    // （当たった敵は、このフレームで Destroy の印が付き、次のフレームの最初に enemies_ から外れるので、1体につき1回だけ数えられる）
+    for (const Enemy* enemy : enemies_) {
+        if (enemy->IsDead()) {
+            gauge_->AddHit();
+        }
+    }
+
     // プレイヤーが敵にぶつかったら、ゲームオーバー
     if (player_->IsHit()) {
         SceneManager::GetInstance()->ChangeScene("GAMEOVER");
@@ -198,7 +216,7 @@ void GameScene::Draw() {
     DrawObjects3D();
     level_->Draw();   // レベルはシーンのリストに入っていないので、別に描く（3D の設定はしてある）
 
-    // 2D（画面の上に重ねて描く：ゲージ）
+    // 2D（画面の上に重ねて描く：ゲージ → 円とリング）
     DrawObjects2D();
 }
 

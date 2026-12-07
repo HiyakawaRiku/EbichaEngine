@@ -159,7 +159,7 @@
     <ClCompile Include="EbichaEngine\engine\3d\ParticleEmitter.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
-    <ClCompile Include="EbichaEngine\application\EbichaEngine.cpp">
+    <ClCompile Include="EbichaEngine\application\base\EbichaEngine.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
     <ClCompile Include="EbichaEngine\application\scene\GameScene.cpp">
@@ -198,25 +198,25 @@
     <ClCompile Include="EbichaEngine\application\scene\GameOverScene.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
-    <ClCompile Include="EbichaEngine\application\Player.cpp">
+    <ClCompile Include="EbichaEngine\application\object\Player.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
-    <ClCompile Include="EbichaEngine\application\FollowCamera.cpp">
+    <ClCompile Include="EbichaEngine\application\object\FollowCamera.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
-    <ClCompile Include="EbichaEngine\application\Ground.cpp">
+    <ClCompile Include="EbichaEngine\application\object\Ground.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
-    <ClCompile Include="EbichaEngine\application\Skydome.cpp">
+    <ClCompile Include="EbichaEngine\application\object\Skydome.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
-    <ClCompile Include="EbichaEngine\application\Enemy.cpp">
+    <ClCompile Include="EbichaEngine\application\object\Enemy.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
-    <ClCompile Include="EbichaEngine\application\Bullet.cpp">
+    <ClCompile Include="EbichaEngine\application\object\Bullet.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
-    <ClCompile Include="EbichaEngine\application\Gauge.cpp">
+    <ClCompile Include="EbichaEngine\application\object\Gauge.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
     <ClCompile Include="EbichaEngine\engine\editor\Editor.cpp">
@@ -231,7 +231,13 @@
     <ClCompile Include="EbichaEngine\engine\scene\BaseScene.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
-    <ClCompile Include="EbichaEngine\application\PredictionLine.cpp">
+    <ClCompile Include="EbichaEngine\application\object\PredictionLine.cpp">
+      <Filter>ソース ファイル</Filter>
+    </ClCompile>
+    <ClCompile Include="EnemySpawner.cpp">
+      <Filter>ソース ファイル</Filter>
+    </ClCompile>
+    <ClCompile Include="EbichaEngine\application\object\Predictioncircle.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
   </ItemGroup>
@@ -336,7 +342,7 @@
     <ClInclude Include="EbichaEngine\engine\3d\ParticleEmitter.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
-    <ClInclude Include="EbichaEngine\application\EbichaEngine.h">
+    <ClInclude Include="EbichaEngine\application\base\EbichaEngine.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
     <ClInclude Include="EbichaEngine\application\scene\GameScene.h">
@@ -384,25 +390,25 @@
     <ClInclude Include="EbichaEngine\application\scene\GameOverScene.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
-    <ClInclude Include="EbichaEngine\application\Player.h">
+    <ClInclude Include="EbichaEngine\application\object\Player.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
-    <ClInclude Include="EbichaEngine\application\FollowCamera.h">
+    <ClInclude Include="EbichaEngine\application\object\FollowCamera.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
-    <ClInclude Include="EbichaEngine\application\Ground.h">
+    <ClInclude Include="EbichaEngine\application\object\Ground.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
-    <ClInclude Include="EbichaEngine\application\Skydome.h">
+    <ClInclude Include="EbichaEngine\application\object\Skydome.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
-    <ClInclude Include="EbichaEngine\application\Enemy.h">
+    <ClInclude Include="EbichaEngine\application\object\Enemy.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
-    <ClInclude Include="EbichaEngine\application\Bullet.h">
+    <ClInclude Include="EbichaEngine\application\object\Bullet.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
-    <ClInclude Include="EbichaEngine\application\Gauge.h">
+    <ClInclude Include="EbichaEngine\application\object\Gauge.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
     <ClInclude Include="EbichaEngine\engine\editor\Editor.h">
@@ -429,7 +435,13 @@
     <ClInclude Include="EbichaEngine\engine\math\Sphere.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
-    <ClInclude Include="EbichaEngine\application\PredictionLine.h">
+    <ClInclude Include="EbichaEngine\application\object\PredictionLine.h">
+      <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="EnemySpawner.h">
+      <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="EbichaEngine\application\object\Predictioncircle.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
   </ItemGroup>

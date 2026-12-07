@@ -14,6 +14,7 @@
 #include "Bullet.h"
 #include "Gauge.h"
 #include "PredictionLine.h"
+#include "Predictioncircle.h"
 
 // ゲーム本編
 //   天球・地面・プレイヤー・敵・弾・ゲージは、AddObject でシーンのリストに入れる
@@ -77,7 +78,7 @@ private:
     static constexpr float kPlayerMuzzleHeight = 1.4f;   // 弾を出す高さ（プレイヤーの足元から。胸のあたり）
     static constexpr float kEnemyCenterHeight = 1.1f;    // 狙う高さ（敵の足元から。体の真ん中あたり）
 
-    // 画面右下のゲージ（3秒で満タン・3等分）。借りているだけ
+    // 画面左下の円のゲージ（弾が敵に当たるたびにたまる）。借りているだけ
     Gauge* gauge_ = nullptr;
 
     // 一番近い敵への予測線（弾が飛ぶ道すじ）。借りているだけ

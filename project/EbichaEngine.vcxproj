@@ -80,7 +80,7 @@
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
       <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
       <TreatWarningAsError>true</TreatWarningAsError>
-      <AdditionalIncludeDirectories>$(ProjectDir)EbichaEngine\engine\2d;$(ProjectDir)EbichaEngine\engine\3d;$(ProjectDir)EbichaEngine\engine\base;$(ProjectDir)EbichaEngine\engine\math;$(ProjectDir)EbichaEngine\engine\utility;$(ProjectDir)externals\DirectXTex;$(ProjectDir)externals\imgui;$(ProjectDir)EbichaEngine\engine\scene;$(ProjectDir)EbichaEngine\engine\audio;$(ProjectDir)EbichaEngine\application;$(ProjectDir)EbichaEngine\engine\editor;$(ProjectDir)externals;$(ProjectDir)EbichaEngine\engine\level;$(ProjectDir)EbichaEngine\application\scene</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)EbichaEngine\engine\2d;$(ProjectDir)EbichaEngine\engine\3d;$(ProjectDir)EbichaEngine\engine\base;$(ProjectDir)EbichaEngine\engine\math;$(ProjectDir)EbichaEngine\engine\utility;$(ProjectDir)externals\DirectXTex;$(ProjectDir)externals\imgui;$(ProjectDir)EbichaEngine\engine\scene;$(ProjectDir)EbichaEngine\engine\audio;$(ProjectDir)EbichaEngine\application;$(ProjectDir)EbichaEngine\engine\editor;$(ProjectDir)externals;$(ProjectDir)EbichaEngine\engine\level;$(ProjectDir)EbichaEngine\application\scene;$(ProjectDir)EbichaEngine\application\base;$(ProjectDir)EbichaEngine\application\object</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
@@ -110,7 +110,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
       <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
       <Optimization>MinSpace</Optimization>
-      <AdditionalIncludeDirectories>$(ProjectDir)EbichaEngine\engine\2d;$(ProjectDir)EbichaEngine\engine\3d;$(ProjectDir)EbichaEngine\engine\base;$(ProjectDir)EbichaEngine\engine\math;$(ProjectDir)EbichaEngine\engine\utility;$(ProjectDir)externals\DirectXTex;$(ProjectDir)externals\imgui;$(ProjectDir)EbichaEngine\engine\scene;$(ProjectDir)EbichaEngine\engine\audio;$(ProjectDir)EbichaEngine\application;$(ProjectDir)EbichaEngine\engine\editor;$(ProjectDir)externals;$(ProjectDir)EbichaEngine\engine\level;$(ProjectDir)EbichaEngine\application\scene</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)EbichaEngine\engine\2d;$(ProjectDir)EbichaEngine\engine\3d;$(ProjectDir)EbichaEngine\engine\base;$(ProjectDir)EbichaEngine\engine\math;$(ProjectDir)EbichaEngine\engine\utility;$(ProjectDir)externals\DirectXTex;$(ProjectDir)externals\imgui;$(ProjectDir)EbichaEngine\engine\scene;$(ProjectDir)EbichaEngine\engine\audio;$(ProjectDir)EbichaEngine\application;$(ProjectDir)EbichaEngine\engine\editor;$(ProjectDir)externals;$(ProjectDir)EbichaEngine\engine\level;$(ProjectDir)EbichaEngine\application\scene;$(ProjectDir)EbichaEngine\application\base;$(ProjectDir)EbichaEngine\application\object</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
@@ -138,7 +138,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
       <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
       <Optimization>Disabled</Optimization>
-      <AdditionalIncludeDirectories>$(ProjectDir)EbichaEngine\engine\2d;$(ProjectDir)EbichaEngine\engine\3d;$(ProjectDir)EbichaEngine\engine\base;$(ProjectDir)EbichaEngine\engine\math;$(ProjectDir)EbichaEngine\engine\utility;$(ProjectDir)externals\DirectXTex;$(ProjectDir)externals\imgui;$(ProjectDir)EbichaEngine\engine\scene;$(ProjectDir)EbichaEngine\engine\audio;$(ProjectDir)EbichaEngine\application;$(ProjectDir)EbichaEngine\engine\editor;$(ProjectDir)externals;$(ProjectDir)EbichaEngine\engine\level;$(ProjectDir)EbichaEngine\application\scene</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)EbichaEngine\engine\2d;$(ProjectDir)EbichaEngine\engine\3d;$(ProjectDir)EbichaEngine\engine\base;$(ProjectDir)EbichaEngine\engine\math;$(ProjectDir)EbichaEngine\engine\utility;$(ProjectDir)externals\DirectXTex;$(ProjectDir)externals\imgui;$(ProjectDir)EbichaEngine\engine\scene;$(ProjectDir)EbichaEngine\engine\audio;$(ProjectDir)EbichaEngine\application;$(ProjectDir)EbichaEngine\engine\editor;$(ProjectDir)externals;$(ProjectDir)EbichaEngine\engine\level;$(ProjectDir)EbichaEngine\application\scene;$(ProjectDir)EbichaEngine\application\base;$(ProjectDir)EbichaEngine\application\object</AdditionalIncludeDirectories>
       <WholeProgramOptimization>false</WholeProgramOptimization>
     </ClCompile>
     <Link>
@@ -159,7 +159,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClCompile Include="EbichaEngine\engine\math\Collision.cpp" />
     <ClCompile Include="EbichaEngine\application\scene\ClearScene.cpp" />
     <ClCompile Include="EbichaEngine\engine\base\BlendMode.cpp" />
-    <ClCompile Include="EbichaEngine\application\EbichaEngine.cpp" />
+    <ClCompile Include="EbichaEngine\application\base\EbichaEngine.cpp" />
     <ClCompile Include="EbichaEngine\engine\3d\Object3d.cpp" />
     <ClCompile Include="EbichaEngine\engine\3d\Object3dCommon.cpp" />
     <ClCompile Include="EbichaEngine\engine\audio\Sound.cpp" />
@@ -183,6 +183,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClCompile Include="EbichaEngine\engine\base\WinApp.cpp" />
     <ClCompile Include="EbichaEngine\engine\editor\Editor.cpp" />
     <ClCompile Include="EbichaEngine\engine\editor\EditorGui.cpp" />
+    <ClCompile Include="EnemySpawner.cpp" />
     <ClCompile Include="externals\imgui\imgui.cpp" />
     <ClCompile Include="externals\imgui\imgui_demo.cpp" />
     <ClCompile Include="externals\imgui\imgui_draw.cpp" />
@@ -206,14 +207,15 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClCompile Include="EbichaEngine\engine\level\Level.cpp" />
     <ClCompile Include="EbichaEngine\application\scene\SceneFactory.cpp" />
     <ClCompile Include="EbichaEngine\application\scene\GameOverScene.cpp" />
-    <ClCompile Include="EbichaEngine\application\Player.cpp" />
-    <ClCompile Include="EbichaEngine\application\FollowCamera.cpp" />
-    <ClCompile Include="EbichaEngine\application\Ground.cpp" />
-    <ClCompile Include="EbichaEngine\application\Skydome.cpp" />
-    <ClCompile Include="EbichaEngine\application\Enemy.cpp" />
-    <ClCompile Include="EbichaEngine\application\Bullet.cpp" />
-    <ClCompile Include="EbichaEngine\application\Gauge.cpp" />
-    <ClCompile Include="EbichaEngine\application\PredictionLine.cpp" />
+    <ClCompile Include="EbichaEngine\application\object\Player.cpp" />
+    <ClCompile Include="EbichaEngine\application\object\FollowCamera.cpp" />
+    <ClCompile Include="EbichaEngine\application\object\Ground.cpp" />
+    <ClCompile Include="EbichaEngine\application\object\Skydome.cpp" />
+    <ClCompile Include="EbichaEngine\application\object\Enemy.cpp" />
+    <ClCompile Include="EbichaEngine\application\object\Bullet.cpp" />
+    <ClCompile Include="EbichaEngine\application\object\Gauge.cpp" />
+    <ClCompile Include="EbichaEngine\application\object\PredictionLine.cpp" />
+    <ClCompile Include="EbichaEngine\application\object\Predictioncircle.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="EbichaEngine\engine\math\Collision.h" />
@@ -228,7 +230,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClInclude Include="EbichaEngine\engine\3d\Object3dCommon.h" />
     <ClInclude Include="EbichaEngine\engine\audio\Sound.h" />
     <ClInclude Include="EbichaEngine\engine\base\Camera.h" />
-    <ClInclude Include="EbichaEngine\application\EbichaEngine.h" />
+    <ClInclude Include="EbichaEngine\application\base\EbichaEngine.h" />
     <ClInclude Include="EbichaEngine\engine\base\SrvManager.h" />
     <ClInclude Include="EbichaEngine\engine\utility\ConvertString.h" />
     <ClInclude Include="EbichaEngine\engine\utility\D3DResourceLeakChecker.h" />
@@ -244,6 +246,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClInclude Include="EbichaEngine\engine\editor\Editor.h" />
     <ClInclude Include="EbichaEngine\engine\editor\EditorGui.h" />
     <ClInclude Include="EbichaEngine\engine\editor\IEditorInspectable.h" />
+    <ClInclude Include="EnemySpawner.h" />
     <ClInclude Include="externals\imgui\imconfig.h" />
     <ClInclude Include="externals\imgui\imgui.h" />
     <ClInclude Include="externals\imgui\imgui_impl_dx12.h" />
@@ -269,15 +272,16 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClInclude Include="EbichaEngine\engine\level\Level.h" />
     <ClInclude Include="EbichaEngine\application\scene\SceneFactory.h" />
     <ClInclude Include="EbichaEngine\application\scene\GameOverScene.h" />
-    <ClInclude Include="EbichaEngine\application\Player.h" />
-    <ClInclude Include="EbichaEngine\application\FollowCamera.h" />
-    <ClInclude Include="EbichaEngine\application\Ground.h" />
-    <ClInclude Include="EbichaEngine\application\Skydome.h" />
-    <ClInclude Include="EbichaEngine\application\Enemy.h" />
-    <ClInclude Include="EbichaEngine\application\Bullet.h" />
-    <ClInclude Include="EbichaEngine\application\Gauge.h" />
+    <ClInclude Include="EbichaEngine\application\object\Player.h" />
+    <ClInclude Include="EbichaEngine\application\object\FollowCamera.h" />
+    <ClInclude Include="EbichaEngine\application\object\Ground.h" />
+    <ClInclude Include="EbichaEngine\application\object\Skydome.h" />
+    <ClInclude Include="EbichaEngine\application\object\Enemy.h" />
+    <ClInclude Include="EbichaEngine\application\object\Bullet.h" />
+    <ClInclude Include="EbichaEngine\application\object\Gauge.h" />
     <ClInclude Include="EbichaEngine\engine\scene\GameObject.h" />
-    <ClInclude Include="EbichaEngine\application\PredictionLine.h" />
+    <ClInclude Include="EbichaEngine\application\object\PredictionLine.h" />
+    <ClInclude Include="EbichaEngine\application\object\Predictioncircle.h" />
   </ItemGroup>
   <ItemGroup>
     <FxCompile Include="resources\shaders\Particle.PS.hlsl">
