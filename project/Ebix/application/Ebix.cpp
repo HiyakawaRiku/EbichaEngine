@@ -1,4 +1,4 @@
-#include "EbichaEngine.h"
+#include "Ebix.h"
 #include "TitleScene.h"
 #include "GamePlayScene.h"
 #include "Logger.h"
@@ -6,7 +6,7 @@
 
 using namespace Logger;
 
-void EbichaEngine::InitializeLog() {
+void Ebix::InitializeLog() {
 	std::chrono::system_clock::time_point now = std::chrono::system_clock::now();
 	std::chrono::time_point<std::chrono::system_clock, std::chrono::seconds> nowSeconds =
 		std::chrono::time_point_cast<std::chrono::seconds>(now);
@@ -18,7 +18,7 @@ void EbichaEngine::InitializeLog() {
 	logStream_.open(logFilePath);
 }
 
-void EbichaEngine::Initialize() {
+void Ebix::Initialize() {
 	InitializeLog();
 
 	winApp_ = std::make_unique<WinApp>();
@@ -50,7 +50,7 @@ void EbichaEngine::Initialize() {
 	SceneManager::GetInstance()->ChangeScene(std::make_unique<TitleScene>());
 }
 
-void EbichaEngine::Run() {
+void Ebix::Run() {
 	while (true) {
 		if (winApp_->ProcessMessage()) {
 			break;
@@ -61,7 +61,7 @@ void EbichaEngine::Run() {
 	}
 }
 
-void EbichaEngine::Update() {
+void Ebix::Update() {
 	input_->Update();
 
 	imGuiManager_->BeginFrame();
@@ -69,7 +69,7 @@ void EbichaEngine::Update() {
 	imGuiManager_->EndFrame();
 }
 
-void EbichaEngine::Draw() {
+void Ebix::Draw() {
 	srvManager_->PreDraw();
 	dxCommon_->PreDraw();
 
@@ -80,7 +80,7 @@ void EbichaEngine::Draw() {
 	dxCommon_->PostDraw();
 }
 
-void EbichaEngine::Finalize() {
+void Ebix::Finalize() {
 
 	SceneManager::GetInstance()->Finalize();
 

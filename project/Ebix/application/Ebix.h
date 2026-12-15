@@ -21,10 +21,10 @@
 
 #include "SceneManager.h"
 
-class EbichaEngine {
+class Ebix {
 public:
-    EbichaEngine() = default;
-    ~EbichaEngine() = default;
+    Ebix() = default;
+    ~Ebix() = default;
 
     void Initialize();
     void Run();

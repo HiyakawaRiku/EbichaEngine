@@ -20,6 +20,7 @@
     <ProjectGuid>{69F5D007-0621-A6AF-2359-D77ECAA2F25A}</ProjectGuid>
     <RootNamespace>EbichaEngine</RootNamespace>
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <ProjectName>Ebix</ProjectName>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
@@ -80,7 +81,7 @@
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
       <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
       <TreatWarningAsError>true</TreatWarningAsError>
-      <AdditionalIncludeDirectories>$(ProjectDir)EbichaEngine\engine\2d;$(ProjectDir)EbichaEngine\engine\3d;$(ProjectDir)EbichaEngine\engine\base;$(ProjectDir)EbichaEngine\engine\math;$(ProjectDir)EbichaEngine\engine\utility;$(ProjectDir)externals\DirectXTex;$(ProjectDir)externals\imgui;$(ProjectDir)EbichaEngine\engine\scene;$(ProjectDir)EbichaEngine\engine\audio;$(ProjectDir)EbichaEngine\application</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)Ebix\engine\2d;$(ProjectDir)Ebix\engine\3d;$(ProjectDir)Ebix\engine\base;$(ProjectDir)Ebix\engine\math;$(ProjectDir)Ebix\engine\utility;$(ProjectDir)externals\DirectXTex;$(ProjectDir)externals\imgui;$(ProjectDir)Ebix\engine\scene;$(ProjectDir)Ebix\engine\audio;$(ProjectDir)Ebix\application</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
@@ -110,7 +111,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
       <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
       <Optimization>MinSpace</Optimization>
-      <AdditionalIncludeDirectories>$(ProjectDir)EbichaEngine\engine\2d;$(ProjectDir)EbichaEngine\engine\3d;$(ProjectDir)EbichaEngine\engine\base;$(ProjectDir)EbichaEngine\engine\math;$(ProjectDir)EbichaEngine\engine\utility;$(ProjectDir)externals\DirectXTex;$(ProjectDir)externals\imgui;$(ProjectDir)EbichaEngine\engine\scene;$(ProjectDir)EbichaEngine\engine\audio;$(ProjectDir)EbichaEngine\application</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)Ebix\engine\2d;$(ProjectDir)Ebix\engine\3d;$(ProjectDir)Ebix\engine\base;$(ProjectDir)Ebix\engine\math;$(ProjectDir)Ebix\engine\utility;$(ProjectDir)externals\DirectXTex;$(ProjectDir)externals\imgui;$(ProjectDir)Ebix\engine\scene;$(ProjectDir)Ebix\engine\audio;$(ProjectDir)Ebix\application</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
@@ -138,7 +139,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
       <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
       <Optimization>Disabled</Optimization>
-      <AdditionalIncludeDirectories>$(ProjectDir)EbichaEngine\engine\2d;$(ProjectDir)EbichaEngine\engine\3d;$(ProjectDir)EbichaEngine\engine\base;$(ProjectDir)EbichaEngine\engine\math;$(ProjectDir)EbichaEngine\engine\utility;$(ProjectDir)externals\DirectXTex;$(ProjectDir)externals\imgui;$(ProjectDir)EbichaEngine\engine\scene;$(ProjectDir)EbichaEngine\engine\audio;$(ProjectDir)EbichaEngine\application</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)Ebix\engine\2d;$(ProjectDir)Ebix\engine\3d;$(ProjectDir)Ebix\engine\base;$(ProjectDir)Ebix\engine\math;$(ProjectDir)Ebix\engine\utility;$(ProjectDir)externals\DirectXTex;$(ProjectDir)externals\imgui;$(ProjectDir)Ebix\engine\scene;$(ProjectDir)Ebix\engine\audio;$(ProjectDir)Ebix\application</AdditionalIncludeDirectories>
       <WholeProgramOptimization>false</WholeProgramOptimization>
     </ClCompile>
     <Link>
@@ -156,28 +157,28 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="EbichaEngine\engine\Scene\BaseScene.cpp" />
-    <ClCompile Include="EbichaEngine\application\EbichaEngine.cpp" />
-    <ClCompile Include="EbichaEngine\engine\3d\Object3d.cpp" />
-    <ClCompile Include="EbichaEngine\engine\3d\Object3dCommon.cpp" />
-    <ClCompile Include="EbichaEngine\engine\audio\Sound.cpp" />
-    <ClCompile Include="EbichaEngine\engine\base\Camera.cpp" />
-    <ClCompile Include="EbichaEngine\engine\base\SrvManager.cpp" />
-    <ClCompile Include="EbichaEngine\engine\utility\ConvertString.cpp" />
-    <ClCompile Include="EbichaEngine\engine\utility\D3DResourceLeakChecker.cpp" />
-    <ClCompile Include="EbichaEngine\engine\utility\DebugCamera.cpp" />
-    <ClCompile Include="EbichaEngine\engine\base\DirectXCommon.cpp" />
-    <ClCompile Include="EbichaEngine\engine\math\EMath.cpp" />
-    <ClCompile Include="EbichaEngine\engine\utility\Input.cpp" />
-    <ClCompile Include="EbichaEngine\engine\utility\Logger.cpp" />
-    <ClCompile Include="EbichaEngine\main.cpp">
+    <ClCompile Include="Ebix\engine\scene\BaseScene.cpp" />
+    <ClCompile Include="Ebix\application\Ebix.cpp" />
+    <ClCompile Include="Ebix\engine\3d\Object3d.cpp" />
+    <ClCompile Include="Ebix\engine\3d\Object3dCommon.cpp" />
+    <ClCompile Include="Ebix\engine\audio\Sound.cpp" />
+    <ClCompile Include="Ebix\engine\base\Camera.cpp" />
+    <ClCompile Include="Ebix\engine\base\SrvManager.cpp" />
+    <ClCompile Include="Ebix\engine\utility\ConvertString.cpp" />
+    <ClCompile Include="Ebix\engine\utility\D3DResourceLeakChecker.cpp" />
+    <ClCompile Include="Ebix\engine\utility\DebugCamera.cpp" />
+    <ClCompile Include="Ebix\engine\base\DirectXCommon.cpp" />
+    <ClCompile Include="Ebix\engine\math\EMath.cpp" />
+    <ClCompile Include="Ebix\engine\utility\Input.cpp" />
+    <ClCompile Include="Ebix\engine\utility\Logger.cpp" />
+    <ClCompile Include="Ebix\main.cpp">
       <Optimization Condition="'$(Configuration)|$(Platform)'=='Development|x64'">MaxSpeed</Optimization>
       <WholeProgramOptimization Condition="'$(Configuration)|$(Platform)'=='Development|x64'">true</WholeProgramOptimization>
     </ClCompile>
-    <ClCompile Include="EbichaEngine\engine\2d\Sprite.cpp" />
-    <ClCompile Include="EbichaEngine\engine\2d\SpriteCommon.cpp" />
-    <ClCompile Include="EbichaEngine\engine\base\TextureManager.cpp" />
-    <ClCompile Include="EbichaEngine\engine\base\WinApp.cpp" />
+    <ClCompile Include="Ebix\engine\2d\Sprite.cpp" />
+    <ClCompile Include="Ebix\engine\2d\SpriteCommon.cpp" />
+    <ClCompile Include="Ebix\engine\base\TextureManager.cpp" />
+    <ClCompile Include="Ebix\engine\base\WinApp.cpp" />
     <ClCompile Include="externals\imgui\imgui.cpp" />
     <ClCompile Include="externals\imgui\imgui_demo.cpp" />
     <ClCompile Include="externals\imgui\imgui_draw.cpp" />
@@ -185,35 +186,35 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClCompile Include="externals\imgui\imgui_impl_win32.cpp" />
     <ClCompile Include="externals\imgui\imgui_tables.cpp" />
     <ClCompile Include="externals\imgui\imgui_widgets.cpp" />
-    <ClCompile Include="EbichaEngine\engine\3d\Model.cpp" />
-    <ClCompile Include="EbichaEngine\engine\3d\ModelCommon.cpp" />
-    <ClCompile Include="EbichaEngine\engine\3d\ModelManager.cpp" />
-    <ClCompile Include="EbichaEngine\engine\utility\ImGuiManager.cpp" />
-    <ClCompile Include="EbichaEngine\engine\3d\ParticleEmitter.cpp" />
-    <ClCompile Include="EbichaEngine\engine\3d\ParticleManager.cpp" />
-    <ClCompile Include="EbichaEngine\application\GamePlayScene.cpp" />
-    <ClCompile Include="EbichaEngine\engine\Scene\SceneManager.cpp" />
-    <ClCompile Include="EbichaEngine\application\TitleScene.cpp" />
+    <ClCompile Include="Ebix\engine\3d\Model.cpp" />
+    <ClCompile Include="Ebix\engine\3d\ModelCommon.cpp" />
+    <ClCompile Include="Ebix\engine\3d\ModelManager.cpp" />
+    <ClCompile Include="Ebix\engine\utility\ImGuiManager.cpp" />
+    <ClCompile Include="Ebix\engine\3d\ParticleEmitter.cpp" />
+    <ClCompile Include="Ebix\engine\3d\ParticleManager.cpp" />
+    <ClCompile Include="Ebix\application\GamePlayScene.cpp" />
+    <ClCompile Include="Ebix\engine\scene\SceneManager.cpp" />
+    <ClCompile Include="Ebix\application\TitleScene.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="EbichaEngine\engine\Scene\BaseScene.h" />
-    <ClInclude Include="EbichaEngine\engine\3d\Object3d.h" />
-    <ClInclude Include="EbichaEngine\engine\3d\Object3dCommon.h" />
-    <ClInclude Include="EbichaEngine\engine\audio\Sound.h" />
-    <ClInclude Include="EbichaEngine\engine\base\Camera.h" />
-    <ClInclude Include="EbichaEngine\application\EbichaEngine.h" />
-    <ClInclude Include="EbichaEngine\engine\base\SrvManager.h" />
-    <ClInclude Include="EbichaEngine\engine\utility\ConvertString.h" />
-    <ClInclude Include="EbichaEngine\engine\utility\D3DResourceLeakChecker.h" />
-    <ClInclude Include="EbichaEngine\engine\utility\DebugCamera.h" />
-    <ClInclude Include="EbichaEngine\engine\base\DirectXCommon.h" />
-    <ClInclude Include="EbichaEngine\engine\math\EMath.h" />
-    <ClInclude Include="EbichaEngine\engine\utility\Input.h" />
-    <ClInclude Include="EbichaEngine\engine\utility\Logger.h" />
-    <ClInclude Include="EbichaEngine\engine\2d\Sprite.h" />
-    <ClInclude Include="EbichaEngine\engine\2d\SpriteCommon.h" />
-    <ClInclude Include="EbichaEngine\engine\base\TextureManager.h" />
-    <ClInclude Include="EbichaEngine\engine\base\WinApp.h" />
+    <ClInclude Include="Ebix\engine\scene\BaseScene.h" />
+    <ClInclude Include="Ebix\engine\3d\Object3d.h" />
+    <ClInclude Include="Ebix\engine\3d\Object3dCommon.h" />
+    <ClInclude Include="Ebix\engine\audio\Sound.h" />
+    <ClInclude Include="Ebix\engine\base\Camera.h" />
+    <ClInclude Include="Ebix\application\Ebix.h" />
+    <ClInclude Include="Ebix\engine\base\SrvManager.h" />
+    <ClInclude Include="Ebix\engine\utility\ConvertString.h" />
+    <ClInclude Include="Ebix\engine\utility\D3DResourceLeakChecker.h" />
+    <ClInclude Include="Ebix\engine\utility\DebugCamera.h" />
+    <ClInclude Include="Ebix\engine\base\DirectXCommon.h" />
+    <ClInclude Include="Ebix\engine\math\EMath.h" />
+    <ClInclude Include="Ebix\engine\utility\Input.h" />
+    <ClInclude Include="Ebix\engine\utility\Logger.h" />
+    <ClInclude Include="Ebix\engine\2d\Sprite.h" />
+    <ClInclude Include="Ebix\engine\2d\SpriteCommon.h" />
+    <ClInclude Include="Ebix\engine\base\TextureManager.h" />
+    <ClInclude Include="Ebix\engine\base\WinApp.h" />
     <ClInclude Include="externals\imgui\imconfig.h" />
     <ClInclude Include="externals\imgui\imgui.h" />
     <ClInclude Include="externals\imgui\imgui_impl_dx12.h" />
@@ -222,15 +223,15 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClInclude Include="externals\imgui\imstb_rectpack.h" />
     <ClInclude Include="externals\imgui\imstb_textedit.h" />
     <ClInclude Include="externals\imgui\imstb_truetype.h" />
-    <ClInclude Include="EbichaEngine\engine\3d\Model.h" />
-    <ClInclude Include="EbichaEngine\engine\3d\ModelCommon.h" />
-    <ClInclude Include="EbichaEngine\engine\3d\ModelManager.h" />
-    <ClInclude Include="EbichaEngine\engine\utility\ImGuiManager.h" />
-    <ClInclude Include="EbichaEngine\engine\3d\ParticleEmitter.h" />
-    <ClInclude Include="EbichaEngine\engine\3d\ParticleManager.h" />
-    <ClInclude Include="EbichaEngine\application\GamePlayScene.h" />
-    <ClInclude Include="EbichaEngine\engine\Scene\SceneManager.h" />
-    <ClInclude Include="EbichaEngine\application\TitleScene.h" />
+    <ClInclude Include="Ebix\engine\3d\Model.h" />
+    <ClInclude Include="Ebix\engine\3d\ModelCommon.h" />
+    <ClInclude Include="Ebix\engine\3d\ModelManager.h" />
+    <ClInclude Include="Ebix\engine\utility\ImGuiManager.h" />
+    <ClInclude Include="Ebix\engine\3d\ParticleEmitter.h" />
+    <ClInclude Include="Ebix\engine\3d\ParticleManager.h" />
+    <ClInclude Include="Ebix\application\GamePlayScene.h" />
+    <ClInclude Include="Ebix\engine\scene\SceneManager.h" />
+    <ClInclude Include="Ebix\application\TitleScene.h" />
   </ItemGroup>
   <ItemGroup>
     <FxCompile Include="resources\shaders\Particle.PS.hlsl">
