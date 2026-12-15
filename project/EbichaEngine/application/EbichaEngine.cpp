@@ -64,19 +64,9 @@ void EbichaEngine::Run() {
 void EbichaEngine::Update() {
 	input_->Update();
 
-#ifdef USE_IMGUI
-	ImGui_ImplDX12_NewFrame();
-	ImGui_ImplWin32_NewFrame();
-	ImGui::NewFrame();
-
-	ImGui::ShowDemoWindow();
-#endif
-
+	imGuiManager_->BeginFrame();
 	SceneManager::GetInstance()->Update(input_.get());
-
-#ifdef USE_IMGUI
-	ImGui::Render();
-#endif
+	imGuiManager_->EndFrame();
 }
 
 void EbichaEngine::Draw() {

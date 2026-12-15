@@ -28,11 +28,11 @@ public:
 
     void Initialize();
     void Run();
-    void Update();
-    void Draw();
     void Finalize();
 
 private:
+    void Update();
+    void Draw();
     void InitializeLog();
 
 private:
@@ -42,12 +42,8 @@ private:
     std::unique_ptr<WinApp> winApp_;
     std::unique_ptr<DirectXCommon> dxCommon_;
     std::unique_ptr<Input> input_;
-    std::unique_ptr<SpriteCommon> spriteCommon_;
-    std::unique_ptr<Object3dCommon> object3dCommon_;
-    std::unique_ptr<ModelCommon> modelCommon_;
     std::unique_ptr<SrvManager> srvManager_;
     std::unique_ptr<ImGuiManager> imGuiManager_;
-    std::unique_ptr<Sound> sound_;
 
     
 

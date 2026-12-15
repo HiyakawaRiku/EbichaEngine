@@ -23,6 +23,8 @@ public:
     void Draw() override;
     void Finalize() override;
 
+    void DrawDebugUI();
+
 private:
     // シーン所有のリソース・オブジェクト
     std::unique_ptr<Camera> camera_;

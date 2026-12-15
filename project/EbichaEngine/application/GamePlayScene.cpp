@@ -71,9 +71,7 @@ void GamePlayScene::Update(Input* input) {
         OutputDebugStringA("Hit 0\n");
     }
 
-#ifdef USE_IMGUI
-    ImGui::Checkbox("useMonsterBall", &useMonsterBall_);
-#endif
+    DrawDebugUI();
 
     // エミッター・パーティクル更新
     emitter_->Update();
@@ -147,6 +145,18 @@ void GamePlayScene::Finalize() {
     object3d2_.reset();
     model_.reset();
     emitter_.reset();
+    Object3dCommon::GetInstance()->SetDefaultCamera(nullptr);
+	ParticleManager::GetInstance()->SetCamera(nullptr);
     camera_.reset();
 
+}
+
+void GamePlayScene::DrawDebugUI()
+{
+#ifdef USE_IMGUI
+    if (ImGui::Begin("GamePlay Debug")) {
+        ImGui::Checkbox("Use monster ball texture", &useMonsterBall_);
+    }
+    ImGui::End();
+#endif
 }

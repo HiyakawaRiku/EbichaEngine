@@ -17,6 +17,8 @@ public:
 	void Initialize(WinApp* winApp, DirectXCommon*dxCommon, SrvManager* srvManager);
 	void Draw();
 	void Finalize();
+	void BeginFrame();
+	void EndFrame();
 private:
 	DirectXCommon* dxCommon_;
 	SrvManager* srvManager_ = nullptr;

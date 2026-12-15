@@ -52,3 +52,21 @@ void ImGuiManager::Finalize()
 	ImGui::DestroyContext();
 #endif
 }
+
+void ImGuiManager::BeginFrame()
+{
+#ifdef USE_IMGUI
+	ImGui_ImplDX12_NewFrame();
+	ImGui_ImplWin32_NewFrame();
+	ImGui::NewFrame();
+
+	ImGui::ShowDemoWindow();
+#endif
+}
+
+void ImGuiManager::EndFrame()
+{
+#ifdef USE_IMGUI
+	ImGui::Render();
+#endif
+}
